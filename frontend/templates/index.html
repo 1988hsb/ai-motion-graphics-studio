@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Motion Graphics Studio (720p)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; background: #0f172a; color: #e2e8f0; line-height: 1.5; }
+    h1, h2 { margin: 0 0 10px; color: #f8fafc; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    label { display: block; font-size: 14px; margin-top: 8px; color: #cbd5e1; }
+    input[type="text"], textarea, select { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+    button { margin-top: 10px; padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #334155; }
+    button.warn { background: #b45309; }
+    .notice { font-size: 13px; color: #fde68a; background: #451a03; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
+    .stage { font-size: 13px; padding: 4px 0; border-bottom: 1px dashed #334155; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    a.btn-link { display: inline-block; margin-top: 10px; padding: 8px 12px; background: #15803d; color: #fff; text-decoration: none; border-radius: 6px; font-size: 14px; }
+    pre { white-space: pre-wrap; font-size: 12px; background: #0f172a; padding: 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>AI Motion Graphics Studio</h1>
+  <p style="font-size:13px;color:#94a3b8;">Mode hemat sumber daya • Resolusi 720p (1280x720) • Penyimpanan lokal</p>
+
+  <div class="card">
+    <h2>Pengaturan & Status AI</h2>
+    <div id="aiStatusBox">Memuat status AI...</div>
+    <label>Mode AI
+      <select id="aiMode">
+        <option value="free">free (Gratis / Endpoint Gratis)</option>
+        <option value="local">local (Lokal / Tanpa API Eksternal)</option>
+      </select>
+    </label>
+    <label>Endpoint / URL AI (opsional)
+      <input type="text" id="aiEndpoint" placeholder="Kosongkan bila memakai mode dasar lokal" />
+    </label>
+    <label>Nama Model (opsional)
+      <input type="text" id="aiModel" placeholder="Contoh: llama3 / model gratis" />
+    </label>
+    <div class="row-actions">
+      <button onclick="saveAiConfig()">Simpan Pengaturan AI</button>
+      <button class="secondary" onclick="refreshAll()">Segarkan Data</button>
+      <button class="warn" onclick="clearCache()">Hapus Cache Aman</button>
+    </div>
+    <div id="actionFeedback" class="notice" style="display:none;"></div>
+  </div>
+
+  <div class="card">
+    <h2>Buat Proyek Baru (720p)</h2>
+    <label>Judul Proyek
+      <input type="text" id="projTitle" placeholder="Contoh: Cara Kerja Kompresi Video" />
+    </label>
+    <label>Topik / Prompt
+      <textarea id="projPrompt" rows="3" placeholder="Jelaskan isi video motion graphics yang ingin dibuat..."></textarea>
+    </label>
+    <label><input type="checkbox" id="skipHeavy" checked /> Lewati fitur berat yang tidak cocok di HP (disarankan)</label>
+    <label><input type="checkbox" id="voiceConsent" /> Saya memiliki persetujuan pemilik suara bila memakai opsi voice cloning</label>
+    <button onclick="createProject()">Mulai Proses Proyek</button>
+  </div>
+
+  <div class="card">
+    <h2>Daftar Proyek & Progres Tahap</h2>
+    <div id="projectsBox">Memuat proyek...</div>
+  </div>
+
+  <script>
+    function showNotice(msg) {
+      const el = document.getElementById("actionFeedback");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    async function loadAiStatus() {
+      const r = await fetch("/api/ai/status");
+      const data = await r.json();
+      document.getElementById("aiMode").value = data.mode || "free";
+      document.getElementById("aiEndpoint").value = data.endpoint || "";
+      document.getElementById("aiModel").value = data.model || "";
+      document.getElementById("aiStatusBox").innerHTML =
+        `<div><b>Mode aktif:</b> ${data.mode || "-"} | <b>Tersedia:</b> ${data.available ? "Ya" : "Tidak/Dasar"}</div>` +
+        (data.notice ? `<div class="notice">${data.notice}</div>` : "");
+    }
+
+    async function saveAiConfig() {
+      const payload = {
+        mode: document.getElementById("aiMode").value,
+        endpoint: document.getElementById("aiEndpoint").value.trim(),
+        model: document.getElementById("aiModel").value.trim()
+      };
+      const r = await fetch("/api/ai/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      showNotice(data.message || "Pengaturan AI diperbarui.");
+      loadAiStatus();
+    }
+
+    async function createProject() {
+      const title = document.getElementById("projTitle").value.trim();
+      const prompt = document.getElementById("projPrompt").value.trim();
+      if (!prompt) {
+        showNotice("Topik / prompt proyek tidak boleh kosong.");
+        return;
+      }
+      const payload = {
+        title,
+        prompt,
+        options: {
+          skip_heavy_features: document.getElementById("skipHeavy").checked,
+          voice_cloning_consent: document.getElementById("voiceConsent").checked
+        }
+      };
+      const r = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (data.error) {
+        showNotice(data.error);
+      } else {
+        showNotice(`Proyek dibuat: ${data.project.project_id}`);
+        document.getElementById("projPrompt").value = "";
+        loadProjects();
+      }
+    }
+
+    async function resumeProject(id) {
+      await fetch(`/api/projects/${id}/resume`, { method: "POST" });
+      showNotice(`Melanjutkan proyek ${id}...`);
+      loadProjects();
+    }
+
+    async function clearCache() {
+      const r = await fetch("/api/cache/clear", { method: "POST" });
+      const data = await r.json();
+      showNotice(`Cache dibersihkan (${data.removed_items || 0} item, ${data.freed_bytes || 0} byte).`);
+    }
+
+    async function loadProjects() {
+      const r = await fetch("/api/projects");
+      const data = await r.json();
+      const list = data.projects || [];
+      if (!list.length) {
+        document.getElementById("projectsBox").textContent = "Belum ada proyek.";
+        return;
+      }
+      document.getElementById("projectsBox").innerHTML = list.slice().reverse().map(p => {
+        const stagesHtml = Object.entries(p.stages || {}).map(([k, v]) =>
+          `<div class="stage"><b>${k}</b>: ${v.status}${v.notice ? ` — <i>${v.notice}</i>` : ""}</div>`
+        ).join("");
+        const dlReady = p.stages && p.stages.paket_unduhan && p.stages.paket_unduhan.result && p.stages.paket_unduhan.result.download_ready;
+        return `
+          <div class="card" style="background:#0f172a;">
+            <div><b>${p.title}</b> (${p.project_id}) — Status: <b>${p.status}</b> (${p.resolution})</div>
+            <div style="margin-top:6px;">${stagesHtml}</div>
+            <div class="row-actions">
+              <button class="secondary" onclick="resumeProject('${p.project_id}')">Lanjutkan (Resume)</button>
+              ${dlReady ? `<a class="btn-link" href="/api/projects/${p.project_id}/download">Unduh MP4 720p</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function refreshAll() {
+      loadAiStatus();
+      loadProjects();
+    }
+
+    refreshAll();
+    setInterval(loadProjects, 4000);
+  </script>
+</body>
+</html>

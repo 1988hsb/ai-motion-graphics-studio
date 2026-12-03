@@ -1,0 +1,11 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [03/Dec/2026 12:50:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 12:56:45] "GET /api/ai/status HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 12:56:45] "[35m[1mPOST /api/projects HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 12:56:45] "GET /api/projects/proj_1796277405_348541 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 12:56:47] "GET /api/projects/proj_1796277405_348541 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 12:56:47] "POST /api/cache/clear HTTP/1.1" 200 -

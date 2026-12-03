@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:04,000
+Judul Video
+
+2
+00:00:04,000 --> 00:00:08,000
+Topik atau isi narasi motion graphics yang ingin dibuat

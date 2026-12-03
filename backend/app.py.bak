@@ -1,0 +1,50 @@
+from flask import Flask, jsonify, render_template, request
+
+app = Flask(__name__)
+
+agents = [
+    ("AI Director", "Koordinator seluruh tim", "🎯"),
+    ("Trend Researcher", "Peneliti tren desain", "🔎"),
+    ("Content Researcher", "Peneliti bahan konten", "📚"),
+    ("Script Writer", "Penulis naskah", "✍️"),
+    ("Storyboard Designer", "Perancang storyboard", "🎬"),
+    ("Visual Designer", "Desainer visual", "🎨"),
+    ("Motion Designer", "Animator Motion Graphics", "✨"),
+    ("Typography Specialist", "Animator teks", "🔤"),
+    ("Voice Assistant", "Pengisi suara", "🎙️"),
+    ("Audio Specialist", "Spesialis audio", "🎧"),
+    ("Video Editor", "Editor video", "🎞️"),
+    ("Quality and Delivery", "Pemeriksa hasil akhir", "✅")
+]
+
+@app.route("/")
+def home():
+    return render_template("index.html", agents=agents)
+
+@app.route("/api/agents")
+def get_agents():
+    return jsonify({
+        "total": len(agents),
+        "agents": [
+            {"id": i + 1, "name": a[0], "role": a[1]}
+            for i, a in enumerate(agents)
+        ]
+    })
+
+@app.route("/api/command", methods=["POST"])
+def command():
+    data = request.get_json(silent=True) or {}
+    prompt = data.get("prompt", "").strip()
+
+    if not prompt:
+        return jsonify({"error": "Perintah masih kosong"}), 400
+
+    return jsonify({
+        "status": "received",
+        "message": "Perintah diterima oleh pusat kendali.",
+        "prompt": prompt,
+        "next_step": "Integrasi mesin AI akan dibuat pada tahap berikutnya."
+    })
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=False)

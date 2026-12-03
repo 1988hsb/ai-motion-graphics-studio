@@ -1,0 +1,109 @@
+{
+  "project_id": "proj_1796277405_348541",
+  "title": "Judul Video",
+  "prompt": "Topik atau isi narasi motion graphics yang ingin dibuat",
+  "status": "completed",
+  "resolution": "1280x720",
+  "options": {
+    "voice_cloning_consent": false,
+    "skip_heavy_features": true
+  },
+  "stages": {
+    "riset_tren": {
+      "status": "completed",
+      "result": {
+        "source": "mode_dasar_gratis",
+        "summary": "Topik 'Judul Video' diarahkan ke format motion graphics singkat & edukatif. Riset tren otomatis eksternal belum dihubungkan; gunakan mode dasar atau atur endpoint AI gratis.",
+        "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+      },
+      "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+    },
+    "naskah": {
+      "status": "completed",
+      "result": {
+        "source": "mode_dasar_gratis",
+        "summary": "[Pembuka] Kenalan singkat dengan 'Judul Video'. [Inti] Poin utama dari: Topik atau isi narasi motion graphics yang ingin dibuat. [Penutup] Ringkasan singkat.",
+        "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+      },
+      "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+    },
+    "storyboard": {
+      "status": "completed",
+      "result": {
+        "source": "mode_dasar_gratis",
+        "summary": "Adegan 1: Judul & hook visual. Adegan 2: Diagram/ilustrasi poin inti. Adegan 3: Penutup & ringkasan.",
+        "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+      },
+      "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+    },
+    "ilustrasi": {
+      "status": "completed",
+      "result": {
+        "source": "lokal_ringan_720p",
+        "summary": "Aset ilustrasi 2D ringan disiapkan untuk 1280x720. Model difusi gambar berat tidak dijalankan di HP untuk mencegah kehabisan RAM.",
+        "notice": "Batas HP Android: model image generation berat tidak dijalankan secara lokal agar aplikasi tetap stabil."
+      },
+      "notice": "Batas HP Android: model image generation berat tidak dijalankan secara lokal agar aplikasi tetap stabil."
+    },
+    "motion_graphics": {
+      "status": "completed",
+      "result": {
+        "source": "ffmpeg_720p_plan",
+        "summary": "Rencana animasi 2D & tipografi 720p (24 fps) disiapkan dalam mode hemat CPU/RAM.",
+        "notice": null
+      },
+      "notice": null
+    },
+    "voice_dan_subtitle": {
+      "status": "completed",
+      "result": {
+        "source": "subtitle_saja",
+        "subtitle_file": "storage/projects/proj_1796277405_348541/subtitle.srt",
+        "summary": "File subtitle.srt dibuat. Voice cloning tidak dijalankan karena persetujuan pemilik suara belum diaktifkan.",
+        "notice": "Voice cloning hanya boleh digunakan dengan persetujuan pemilik suara; Anda tetap bisa lanjut dengan subtitle/narasi biasa."
+      },
+      "notice": "Voice cloning hanya boleh digunakan dengan persetujuan pemilik suara; Anda tetap bisa lanjut dengan subtitle/narasi biasa."
+    },
+    "musik": {
+      "status": "completed",
+      "result": {
+        "source": "audio_opsional",
+        "summary": "Tahap musik latar disiapkan (gunakan file audio bebas lisensi milik Anda atau render tanpa musik latar).",
+        "notice": "Tidak ada musik berhak cipta yang disertakan otomatis; aman dilanjutkan tanpa musik latar."
+      },
+      "notice": "Tidak ada musik berhak cipta yang disertakan otomatis; aman dilanjutkan tanpa musik latar."
+    },
+    "render_720p": {
+      "status": "completed",
+      "result": {
+        "source": "ffmpeg_720p",
+        "video_file": "storage/videos/proj_1796277405_348541/output_720p.mp4",
+        "resolution": "1280x720",
+        "summary": "Video 720p berhasil dirender secara bertahap ke storage/videos/proj_1796277405_348541/output_720p.mp4.",
+        "notice": null
+      },
+      "notice": null
+    },
+    "analisis_monetisasi": {
+      "status": "completed",
+      "result": {
+        "source": "mode_dasar_gratis",
+        "summary": "Perkiraan monetisasi bersifat estimasi kasar dan bergantung pada kebijakan platform, retensi penonton, serta hak penggunaan aset—bukan jaminan penghasilan.",
+        "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+      },
+      "notice": "Provider AI belum dikonfigurasi. Anda tetap bisa melanjutkan proyek dalam mode dasar/manual."
+    },
+    "paket_unduhan": {
+      "status": "completed",
+      "result": {
+        "download_ready": true,
+        "video_file": "storage/videos/proj_1796277405_348541/output_720p.mp4",
+        "summary": "Paket hasil proyek siap diperiksa/diunduh dari penyimpanan lokal.",
+        "notice": null
+      },
+      "notice": null
+    }
+  },
+  "created_at": 1796277405,
+  "updated_at": 1796277407
+}

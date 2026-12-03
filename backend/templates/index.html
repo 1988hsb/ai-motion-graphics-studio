@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Motion Graphics Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171a20;color:#f5f2e9;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 12px;background:#252b35;border-bottom:3px solid #b98b4b}
+header h1{font-size:23px;margin:0;color:#f0c477}
+header p{font-size:12px;color:#c4c8d0;margin:8px 0 0}
+main{max-width:1100px;margin:auto;padding:14px}
+.overview{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.stat{background:#292f3a;padding:12px;border-radius:10px;flex:1;min-width:100px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#f0c477}
+.stat span{font-size:11px;color:#c4c8d0}
+h2{font-size:17px;margin:20px 0 12px}
+.office{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{background:#303846;border:1px solid #596273;border-radius:12px;padding:13px 7px;text-align:center;min-width:0}
+.avatar{font-size:38px;background:#e9dfc9;border-radius:9px;width:65px;height:65px;margin:0 auto 9px;display:grid;place-items:center}
+.card h3{font-size:13px;margin:5px 0}
+.card p{font-size:11px;color:#c4c8d0;min-height:27px;margin:5px 0}
+.status{font-size:10px;color:#9ed6a6}
+.command{margin-top:20px;background:#303846;padding:15px;border-radius:12px}
+textarea{width:100%;min-height:90px;padding:12px;border-radius:8px;border:1px solid #697487;background:#171a20;color:white;font-size:14px;resize:vertical}
+button{margin-top:10px;background:#bd873d;color:#171a20;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;width:100%;font-size:14px}
+#result{font-size:12px;line-height:1.5;margin-top:12px;white-space:pre-wrap}
+footer{text-align:center;color:#9da4b0;font-size:11px;padding:22px}
+@media(min-width:700px){.office{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>AI MOTION GRAPHICS STUDIO</h1>
+<p>KANTOR VIRTUAL • PUSAT KENDALI DIREKTUR</p>
+</header>
+<main>
+<div class="overview">
+<div class="stat"><strong>12</strong><span>ASISTEN</span></div>
+<div class="stat"><strong>1</strong><span>PUSAT KENDALI</span></div>
+<div class="stat"><strong>SIAP</strong><span>SERVER LOKAL</span></div>
+</div>
+<h2>Ruang Kerja Para Asisten</h2>
+<div class="office">
+{% for a in agents %}
+<div class="card">
+<div class="avatar">{{ a[2] }}</div>
+<h3>{{ a[0] }}</h3>
+<p>{{ a[1] }}</p>
+<div class="status">● Terdaftar di sistem</div>
+</div>
+{% endfor %}
+</div>
+<section class="command">
+<h2>Ruang Perintah Direktur</h2>
+<p style="font-size:12px;color:#c4c8d0">Tuliskan satu instruksi untuk pusat kendali.</p>
+<textarea id="prompt" placeholder="Contoh: Buat video Motion Graphics tentang tata surya..."></textarea>
+<button onclick="sendCommand()">KIRIM PERINTAH</button>
+<div id="result"></div>
+</section>
+</main>
+<footer>AI MOTION GRAPHICS STUDIO • Versi pembangunan awal</footer>
+<script>
+async function sendCommand(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const result=document.getElementById("result");
+ if(!prompt){result.textContent="Tuliskan perintah terlebih dahulu.";return;}
+ result.textContent="Mengirim perintah...";
+ try{
+  const response=await fetch("/api/command",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({prompt})
+  });
+  const data=await response.json();
+  result.textContent=data.message+"\n"+data.next_step;
+ }catch(e){result.textContent="Tidak dapat menghubungi pusat kendali.";}
+}
+</script>
+</body>
+</html>
